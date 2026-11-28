@@ -1,6 +1,6 @@
 # FiftyPiFS homepage
 
-The homepage for FiftyPiFS: a home for Patrick's curiosity projects and future business ideas.
+The homepage for FiftyPiFS (Fifty Penguins In Fuzzy Socks): a home for Patrick's curiosity projects and future business ideas.
 
 It's a single static page (`index.html`) with no build step. Open it in a browser to preview.
 

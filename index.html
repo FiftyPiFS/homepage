@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FiftyPiFS</title>
+  <meta name="description" content="FiftyPiFS is a home for Patrick's curiosity projects, experiments and future business ideas.">
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --fg: #1d1c1a;
+      --muted: #6b675f;
+      --accent: #c2410c;
+      --card: #ffffff;
+      --border: #e7e2d8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #161513;
+        --fg: #eeeae2;
+        --muted: #a29d93;
+        --accent: #fb923c;
+        --card: #1f1d1a;
+        --border: #2f2c27;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 17px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    main {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 72px 16px 48px;
+    }
+    .mark {
+      font: 600 15px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    h1 {
+      font-size: clamp(2.2rem, 7vw, 3.2rem);
+      line-height: 1.1;
+      margin: 12px 0 20px;
+      letter-spacing: -0.02em;
+    }
+    .lede { font-size: 1.2rem; color: var(--muted); margin: 0 0 48px; }
+    h2 { font-size: 1.05rem; margin: 48px 0 12px; }
+    p { margin: 0 0 16px; }
+    ul.cards {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 12px;
+    }
+    ul.cards li {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    ul.cards strong { display: block; margin-bottom: 2px; }
+    ul.cards span { color: var(--muted); font-size: 0.95rem; }
+    a { color: var(--accent); text-underline-offset: 3px; }
+    footer {
+      margin-top: 64px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark">FiftyPiFS</div>
+    <h1>A home for curiosity projects.</h1>
+    <p class="lede">
+      FiftyPiFS is where Patrick keeps things built out of curiosity:
+      experiments, tools, half-finished ideas, and now and then something
+      that might become a business.
+    </p>
+
+    <h2>What this is</h2>
+    <p>
+      Not a company with a product roadmap. It's a container: one place for side
+      projects to live, so they have a name, a repo and a link instead of being
+      scattered across laptops and notebooks.
+    </p>
+
+    <h2>What lives here</h2>
+    <ul class="cards">
+      <li>
+        <strong>Experiments</strong>
+        <span>Small builds to try a technology, test a hunch or scratch an itch.</span>
+      </li>
+      <li>
+        <strong>Tools</strong>
+        <span>Things that started as experiments and turned out to be useful.</span>
+      </li>
+      <li>
+        <strong>Business ideas</strong>
+        <span>The few projects that look like they could stand on their own one day.</span>
+      </li>
+    </ul>
+
+    <h2>How it works</h2>
+    <p>
+      Projects start small and in the open. Most stay experiments, and that's
+      fine. The ones that keep pulling attention get more time, and if one
+      ever grows into something bigger, this is where it starts.
+    </p>
+
+    <h2>Follow along</h2>
+    <p>
+      Projects are on GitHub at
+      <a href="https://github.com/FiftyPiFS">github.com/FiftyPiFS</a>.
+    </p>
+
+    <footer>© <span id="y">2026</span> FiftyPiFS</footer>
+  </main>
+  <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>

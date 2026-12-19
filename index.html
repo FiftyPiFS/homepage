@@ -112,6 +112,8 @@ footer :focus-visible { outline-color: var(--color-snow); }
 
 /* Projects: one shared shape, five different worlds. A penguin stands on each card. */
 .jobs { background: var(--color-ice); padding-block: var(--space-32); }
+.suite { margin-top: var(--space-4); text-wrap: pretty; }
+.suite a { font-weight: 500; }
 .cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); row-gap: 148px; margin-top: 172px; }
 .card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: var(--space-8); border-radius: 28px; }
 .card h3 { text-wrap: balance; }
@@ -270,9 +272,10 @@ footer :focus-visible { outline-color: var(--color-snow); }
 </header>
 
 <main>
-  <section class="jobs">
+  <section class="jobs" id="jobs">
     <div class="wrap">
       <h2>Five of them have jobs</h2>
+      <p class="suite">Cadence, Reprise and Tempo share an office. <a href="cadence/">See how they work together</a></p>
       <div class="cards">
 
         <article class="card cadence">

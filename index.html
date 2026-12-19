@@ -266,7 +266,7 @@ footer :focus-visible { outline-color: var(--color-snow); }
   <canvas id="colony" tabindex="0" role="img" aria-label="Fifty penguins standing on the ice, each in different fuzzy socks. One has a bare foot. Use the arrow keys to look along the colony and Enter to choose a penguin." aria-describedby="status"></canvas>
   <div class="wrap lost">
     <canvas id="stray" aria-hidden="true"></canvas>
-    <p id="status" role="status">99 of 100 socks are on. Find the penguin with a bare foot.</p>
+    <p id="status" role="status">One sock is missing. Find the bare foot.</p>
     <button class="btn quiet" id="again" type="button" hidden>Lose another</button>
   </div>
 </header>
@@ -275,7 +275,7 @@ footer :focus-visible { outline-color: var(--color-snow); }
   <section class="jobs" id="jobs">
     <div class="wrap">
       <h2>Five of them have jobs</h2>
-      <p class="suite">Cadence, Reprise and Tempo share an office. <a href="cadence/">See how they work together</a></p>
+      <p class="suite">Three of them share an office. <a href="cadence/">Go and say hello</a></p>
       <div class="cards">
 
         <article class="card cadence">
@@ -305,7 +305,7 @@ footer :focus-visible { outline-color: var(--color-snow); }
               </g>
             </svg>
             <h3>Cadence</h3>
-            <p class="what">Your calendar, gently panicking on your behalf. A tiny Mac app that won’t let you be late for a meeting.</p>
+            <p class="what">Panics about your meetings, so you don’t have to.</p>
           </div>
           <div class="toy alert" id="alert">
             <p role="status"><strong>Starts in 0:30</strong>Sock inspection</p>
@@ -334,7 +334,7 @@ footer :focus-visible { outline-color: var(--color-snow); }
               </g>
             </svg>
             <h3>Cadence Reprise</h3>
-            <p class="what">A little cassette that records the call, works out who said what, and writes the notes.</p>
+            <p class="what">Remembers who said what. Writes the notes.</p>
           </div>
           <div class="toy tape">
             <button type="button">Play</button>
@@ -362,21 +362,21 @@ footer :focus-visible { outline-color: var(--color-snow); }
               </g>
             </svg>
             <h3>Cadence Tempo</h3>
-            <p class="what">One prioritised to-do list, made from your calendar, your meeting actions and whatever else you add.</p>
+            <p class="what">A to-do list that keeps the beat.</p>
           </div>
           <ul class="toy todo">
             <li><button type="button" aria-pressed="false">Find the other sock</button></li>
             <li><button type="button" aria-pressed="false">Wash the other sock</button></li>
             <li><button type="button" aria-pressed="false">Lose the first sock</button></li>
           </ul>
-          <div class="foot"><a class="go" href="https://github.com/lilmuckers/tempo-cadence">See the code</a><span class="note" role="status">Being built now</span></div>
+          <div class="foot"><a class="go" href="https://github.com/lilmuckers/tempo-cadence">See the code</a><span class="note" role="status">Still being built</span></div>
         </article>
 
         <article class="card quest" id="quest">
           <img class="keeper" src="assets/fiftypifs.svg" alt="" width="128" height="128">
           <div class="blurb">
             <h3>Quest Log</h3>
-            <p class="what">A project tracker you play. Every project is a game, every milestone is a level, and good enough gets you to the flagpole.</p>
+            <p class="what">Your projects, but it’s a video game.</p>
             <div class="foot"><a class="go" href="https://tasks.patrick-mckinley.com/">Play Quest Log</a><span class="note" role="status">Free, in your browser</span></div>
           </div>
           <button class="gamebox" type="button" aria-label="Hit the question blocks on the Quest Log box">
@@ -399,8 +399,8 @@ footer :focus-visible { outline-color: var(--color-snow); }
           <canvas class="keeper captain" data-yarn="19,20,21" data-pat="4" aria-hidden="true"></canvas>
           <div>
             <h3>Rogue Trader Build Tracker</h3>
-            <p class="what">Pick a level and see which ability, talent or stat everyone in your party should take. It works offline, deep in the void.</p>
-            <div class="foot"><a class="go" href="https://rt.patrick-mckinley.com/">Open the tracker</a><span class="note">An unofficial fan tool for Warhammer 40,000: Rogue Trader</span></div>
+            <p class="what">Tells your party what to pick at every level.</p>
+            <div class="foot"><a class="go" href="https://rt.patrick-mckinley.com/">Open the tracker</a><span class="note">An unofficial fan tool</span></div>
           </div>
           <div class="toy dial" id="dial">
             <button type="button" aria-label="Level down">−</button><output aria-label="Level">1</output><button type="button" aria-label="Level up">+</button>
@@ -416,9 +416,9 @@ footer :focus-visible { outline-color: var(--color-snow); }
       <h2>What comes out in the wash</h2>
       <div class="rope"><canvas id="rope" aria-hidden="true"></canvas></div>
       <div class="kinds">
-        <div><h3>Odd socks</h3><p>Experiments. Made to find out how something works, and allowed to stop there.</p></div>
-        <div><h3>A proper pair</h3><p>Tools. They started out as odd socks and kept getting worn.</p></div>
-        <div><h3>One for other feet</h3><p>Business ideas. Now and then, something might fit more people than Patrick.</p></div>
+        <div><h3>Odd socks</h3><p>Experiments. Just to see what happens.</p></div>
+        <div><h3>A proper pair</h3><p>Tools. The ones that kept getting worn.</p></div>
+        <div><h3>One for other feet</h3><p>Business ideas. Maybe they’ll fit you too.</p></div>
       </div>
     </div>
   </section>
@@ -443,7 +443,7 @@ footer :focus-visible { outline-color: var(--color-snow); }
   <section class="end">
     <div class="wrap">
       <h2>Most of it will never be a business</h2>
-      <p>The penguins are fine with that. Whatever is ready to be seen goes on GitHub.</p>
+      <p>The penguins are fine with that.</p>
       <a class="btn" href="https://github.com/FiftyPiFS">Visit our GitHub</a>
     </div>
     <canvas id="feet" aria-hidden="true"></canvas>
@@ -664,7 +664,7 @@ footer :focus-visible { outline-color: var(--color-snow); }
     const seen = birds.filter(b => b.i !== missing && b.x + 34 * b.k < stage.w && !birds.some(o => o.i > b.i && Math.abs(o.x - b.x - 18 * b.k) < 42 * o.k && o.y - 120 * o.k < b.y));
     const n = seen[Math.random() * seen.length | 0].i;
     missing = n; birds[n].bare = true; $('again').hidden = true; showStray(true);
-    say('99 of 100 socks are on. Find the penguin with a bare foot.'); wake();
+    say('One sock is missing. Find the bare foot.'); wake();
   }
   function reunited(b) {
     b.bare = false; $('again').hidden = false;
@@ -677,7 +677,7 @@ footer :focus-visible { outline-color: var(--color-snow); }
       if (still.matches) { reunited(b); wake(); } else { fly = { to: b.i, t0: performance.now() }; wake(); }
     } else {
       if (!still.matches) { b.t0 = performance.now(); if (birds.some(x => x.bare)) b.shake = b.t0; }
-      if (birds.some(x => x.bare)) say('Both socks on, that one. 99 of 100, keep looking.');
+      if (birds.some(x => x.bare)) say('Not that one. Keep looking.');
       wake();
     }
   }
@@ -778,7 +778,7 @@ footer :focus-visible { outline-color: var(--color-snow); }
     const c = $('tempo'), all = [...c.querySelectorAll('.todo button')], icon = c.querySelector('.mascot'), note = c.querySelector('.note');
     all.forEach(b => b.onclick = () => {
       b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); replay(icon, 'drum');
-      const done = all.every(x => x.getAttribute('aria-pressed') === 'true'); note.textContent = done ? 'Ba-dum tss' : 'Being built now'; if (done) kHop(c);
+      const done = all.every(x => x.getAttribute('aria-pressed') === 'true'); note.textContent = done ? 'Ba-dum tss' : 'Still being built'; if (done) kHop(c);
     });
   }
   { // Quest Log: hit the blocks

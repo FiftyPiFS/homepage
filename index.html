@@ -28,7 +28,7 @@
   --cad-hot: #ff5a6e; --cad-mid: #ff8f4d; --cad-sun: #ffc53a; --cad-red: #c81e2b; --cad-paper: #fffdfc; --cad-ray: rgb(255 255 255 / .13);
   --rep-shell: #2b2747; --rep-deep: #1a1630; --rep-label: #fffdf8; --rep-band: #ff6f61; --rep-blue: #4f7bff; --rep-teal: #22d3c5;
   --tem-deep: #0b4450; --tem-teal: #14776c; --tem-shell: #f5fcfa; --tem-amber: #ffb020; --tem-mint: #a9d3ca;
-  --ql-night: #1a1c2c; --ql-sky: #5c94fc; --ql-gold: #feae34; --ql-sun: #fee761; --ql-grass: #63c74d; --ql-dirt: #b0724f; --ql-paper: #f4f4f4;
+  --ql-night: #1a1c2c; --ql-sky: #5c94fc; --ql-gold: #feae34; --ql-sun: #fee761; --ql-grass: #63c74d; --ql-dirt: #b0724f; --ql-paper: #f4f4f4; --ql-red: #e43b44; --ql-spine: #8a2028; --ql-amber: #c67a14; --ql-cyan: #2ce8f5; --ql-brown: #743f39;
   --rt-void: #0f0d0b; --rt-panel: #1d1816; --rt-gold: #c9a44c; --rt-bright: #e8c468; --rt-ink: #e8dcc4; --rt-blood: #8b1a1a;
   --color-line: #a8d5ef;
   --font-app: -apple-system, "SF Pro Display", "Segoe UI", sans-serif;
@@ -114,8 +114,10 @@ footer :focus-visible { outline-color: var(--color-snow); }
 .jobs { background: var(--color-ice); padding-block: var(--space-32); }
 .cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); row-gap: 148px; margin-top: 172px; }
 .card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: var(--space-8); border-radius: 28px; }
-.card h3 { display: flex; align-items: center; gap: var(--space-3); text-wrap: balance; }
-.card h3 img { width: 64px; height: 64px; margin: calc(-1 * var(--space-1)); }
+.card h3 { text-wrap: balance; }
+.intro { display: flow-root; }
+.mascot { float: right; display: block; width: 216px; margin: -88px 0 0 var(--space-4); overflow: visible; }
+.reprise .mascot { margin-top: -108px; }
 .card .what { margin-top: var(--space-4); max-width: 42ch; text-wrap: pretty; }
 .card .note { font-size: 1rem; }
 .card .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); margin-top: auto; padding-top: var(--space-6); }
@@ -123,9 +125,12 @@ footer :focus-visible { outline-color: var(--color-snow); }
 .card .go { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: var(--space-3) var(--space-6); border: 0; border-radius: 24px; font-weight: 500; font-size: 1.0625rem; line-height: 1.2; text-decoration: none; transition: transform 140ms var(--ease); }
 .card .go:active, .card button:active { transform: scale(.97); }
 .keeper { position: absolute; bottom: calc(100% - 5px); right: var(--space-12); width: 150px; height: 160px; pointer-events: none; }
+.cadence .keeper, .reprise .keeper, .tempo .keeper { right: auto; left: var(--space-8); }
+.keeper.captain { height: 200px; }
+.card.trader { margin-top: var(--space-8); }
 .toy { margin-top: var(--space-6); }
 
-.cadence { grid-column: span 7; color: var(--color-ink); background: repeating-conic-gradient(from 8deg at 78% 20%, var(--cad-ray) 0 12deg, transparent 12deg 24deg), linear-gradient(135deg, var(--cad-hot), var(--cad-mid) 55%, var(--cad-sun)); }
+.cadence { grid-column: span 7; color: var(--color-ink); background: repeating-conic-gradient(from 8deg at 82% 8%, var(--cad-ray) 0 12deg, transparent 12deg 24deg), linear-gradient(135deg, var(--cad-hot), var(--cad-mid) 55%, var(--cad-sun)); }
 .cadence h3 { font-family: var(--font-app); font-weight: 600; letter-spacing: -.02em; }
 .cadence .go { background: var(--color-ink); color: var(--cad-paper); }
 .alert { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-6); border-radius: 18px; background: var(--cad-paper); transition: background-color 200ms var(--ease), color 200ms var(--ease), transform 200ms var(--ease); }
@@ -139,19 +144,25 @@ footer :focus-visible { outline-color: var(--color-snow); }
 .alert[data-late="3"] { background: var(--cad-red); color: var(--cad-paper); transform: rotate(-2.4deg); }
 .alert[data-late="3"] button:first-child { background: var(--cad-paper); color: var(--cad-red); }
 .alert.shake { animation: shake 320ms linear; }
+#cadsays { font: 900 88px/1 var(--font-round); letter-spacing: 4px; }
+.sweat path { opacity: 0; transition: opacity 200ms var(--ease); }
+.cadence[data-late="1"] .sweat path:nth-child(-n+1), .cadence[data-late="2"] .sweat path:nth-child(-n+2), .cadence[data-late="3"] .sweat path { opacity: 1; }
+.phew, .cadence.calm .yell { display: none; }
+.cadence.calm .phew { display: block; }
+.mascot.shake { animation: shake 320ms linear; }
 @keyframes shake { 20%, 60% { translate: -7px 0; } 40%, 80% { translate: 7px 0; } }
 
-.reprise { grid-column: span 5; background: var(--rep-shell); color: var(--rep-label); }
+.reprise { grid-column: span 5; background: var(--rep-blue); color: var(--rep-deep); }
 .reprise h3 { font-family: var(--font-app); font-weight: 600; letter-spacing: -.02em; }
-.reprise .go { background: var(--rep-label); color: var(--rep-shell); }
+.reprise .go { background: var(--rep-deep); color: var(--rep-label); }
 .reprise :focus-visible, .tempo :focus-visible, .quest :focus-visible, .trader :focus-visible { outline-color: currentColor; }
-.tape { border-radius: 14px; background: linear-gradient(var(--rep-band) 0 14px, var(--rep-label) 14px); color: var(--rep-deep); padding: var(--space-6) var(--space-4) var(--space-4); }
-.reels { display: flex; align-items: center; justify-content: space-between; height: 60px; padding-inline: var(--space-3); border-radius: 30px; background: var(--rep-deep); }
-.reels i { width: 40px; height: 40px; border-radius: 20px; background: conic-gradient(var(--rep-label) 0 40deg, var(--rep-blue) 40deg 120deg, var(--rep-label) 120deg 160deg, var(--rep-blue) 160deg 240deg, var(--rep-label) 240deg 280deg, var(--rep-blue) 280deg); box-shadow: inset 0 0 0 5px var(--rep-label); }
-.reels button { min-height: 44px; padding-inline: var(--space-4); border: 0; background: transparent; color: var(--rep-label); font-size: 1rem; font-weight: 500; }
-.playing .reels i { animation: reel 2s linear infinite; }
+.tape { display: flex; align-items: center; gap: var(--space-4); min-height: 84px; padding: var(--space-3) var(--space-4); border-radius: 18px; background: var(--rep-label); }
+.tape button { flex: none; min-width: 72px; min-height: 44px; padding: var(--space-2) var(--space-4); border: 0; border-radius: 12px; background: var(--rep-band); color: var(--rep-deep); font-size: 1rem; font-weight: 500; }
+.tape p { font-size: 1rem; line-height: 1.35; }
+.reel, .playing .eyes { display: none; }
+.playing .reel { display: block; }
+.playing .reel g { animation: reel 2s linear infinite; }
 @keyframes reel { to { rotate: -360deg; } }
-.tape p { min-height: 3em; margin-top: var(--space-3); font-size: 1rem; }
 
 .tempo { grid-column: span 5; background: linear-gradient(var(--tem-teal), var(--tem-deep)); color: var(--tem-shell); }
 .tempo h3 { font-family: var(--font-round); font-weight: 600; }
@@ -161,20 +172,42 @@ footer :focus-visible { outline-color: var(--color-snow); }
 .todo button::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 11px; border: 2.5px solid var(--tem-teal); }
 .todo button[aria-pressed="true"] { background: var(--tem-mint); text-decoration: line-through; }
 .todo button[aria-pressed="true"]::before { background: var(--tem-amber); border-color: var(--tem-deep); }
+.stick { transform-box: fill-box; transform-origin: 50% 100%; }
+.drum .stick { animation: stick 180ms var(--ease); }
+@keyframes stick { 40% { rotate: calc(var(--flip) * 24deg); } }
 .drum { animation: drum 180ms var(--ease); }
 @keyframes drum { 40% { transform: translateY(5px) rotate(-7deg); } }
 
-.quest { grid-column: span 7; color: var(--ql-paper); background: var(--ql-night); box-shadow: inset 0 0 0 4px var(--ql-night); overflow: visible; }
+.quest { grid-column: span 7; display: grid; grid-template-columns: 320px minmax(0, 1fr); column-gap: var(--space-8); color: var(--ql-paper); background: var(--ql-night); box-shadow: inset 0 0 0 4px var(--ql-night); overflow: visible; }
 .quest h3 { font: 400 clamp(1.25rem, 2.3vw, 1.75rem)/1.4 var(--font-pixel); color: var(--ql-sun); text-shadow: 3px 3px 0 var(--ql-dirt); }
 .quest .go { border-radius: 4px; background: var(--ql-grass); color: var(--ql-night); box-shadow: 0 0 0 4px var(--ql-paper); margin: var(--space-1); }
 .quest .keeper { width: 128px; height: 128px; bottom: calc(100% - 4px); image-rendering: pixelated; }
 .quest .keeper.up { animation: hop 420ms steps(6); }
 @keyframes hop { 50% { transform: translateY(-40px); } }
-.world { position: relative; display: flex; align-items: flex-start; justify-content: center; gap: var(--space-4); height: 168px; padding-top: 56px; border-radius: 8px; overflow: clip; background: linear-gradient(var(--ql-sky) 0 132px, var(--ql-grass) 132px 144px, var(--ql-dirt) 144px); }
-.world button { position: relative; width: 52px; height: 52px; padding: 0; border: 4px solid var(--ql-night); border-radius: 2px; background: var(--ql-gold); color: var(--ql-night); font: 400 1.25rem/1 var(--font-pixel); }
-.world button[aria-pressed="true"] { background: var(--ql-dirt); color: transparent; }
-.world button::after { content: ""; position: absolute; left: 8px; top: -8px; width: 28px; height: 28px; background: var(--ql-sun); clip-path: polygon(50% 0, 63% 36%, 100% 38%, 71% 60%, 82% 96%, 50% 75%, 18% 96%, 29% 60%, 0 38%, 37% 36%); opacity: 0; transition: transform 260ms steps(5), opacity 60ms; }
-.world button[aria-pressed="true"]::after { opacity: 1; transform: translateY(-34px); }
+.blurb { display: flex; flex-direction: column; min-width: 0; }
+/* The box from Quest Log's own welcome screen, drawn at its real size and scaled to fit. */
+.card .gamebox { --s: .86; position: relative; order: -1; width: calc(372px * var(--s)); height: calc(486px * var(--s)); margin: -88px 0 0; padding: 0; border: 0; background: none; color: var(--ql-night); }
+.box { position: absolute; left: 50%; top: 50%; width: 360px; height: 488px; margin: -244px 0 0 -188px; transform: scale(var(--s)) perspective(1100px) rotateY(-16deg) rotateX(3deg); transition: transform 300ms var(--ease); }
+@media (hover: hover) { .gamebox:hover .box { transform: scale(var(--s)) perspective(1100px) rotateY(-6deg) rotateX(1deg); } }
+.box span { display: block; }
+.box .front { position: absolute; inset: 0; overflow: clip; border: 4px solid var(--ql-night); background: linear-gradient(var(--ql-sky) 0 62%, var(--ql-grass) 62% 66%, var(--ql-dirt) 66%); font: 400 10px/1 var(--font-pixel); }
+.box .spine { position: absolute; top: 0; left: 100%; width: 20px; height: 100%; background: var(--ql-spine); border: 4px solid var(--ql-night); border-left: 0; }
+.box .banner { display: flex; justify-content: space-between; padding: var(--space-2) var(--space-3); background: var(--ql-red); color: var(--ql-paper); border-bottom: 4px solid var(--ql-night); }
+.box .logo { margin-top: var(--space-6); text-align: center; font-size: 46px; line-height: 1.05; color: var(--ql-sun); text-shadow: 4px 4px 0 var(--ql-amber), -3px -3px 0 var(--ql-night), 3px -3px 0 var(--ql-night), -3px 3px 0 var(--ql-night), 7px 7px 0 var(--ql-night); transform: rotate(-3deg); }
+.box .sub { margin-top: var(--space-4); text-align: center; font-size: 11px; color: var(--ql-paper); text-shadow: 2px 2px 0 var(--ql-night); }
+.box .cloud { position: absolute; left: 34px; top: 226px; width: 64px; height: 20px; border-radius: 12px; background: var(--ql-paper); box-shadow: 0 0 0 3px var(--ql-night); }
+.box .cloud.two { left: 250px; top: 196px; width: 50px; }
+.box .q { position: absolute; left: 134px; top: 242px; width: 44px; height: 44px; border: 4px solid var(--ql-night); background: var(--ql-gold); box-shadow: inset -5px -5px 0 var(--ql-amber), inset 4px 4px 0 var(--ql-sun); font-size: 20px; line-height: 36px; text-align: center; }
+.box .q.two { left: 178px; }
+.box .q::after { content: ""; position: absolute; left: 2px; top: -4px; width: 32px; height: 32px; background: var(--ql-sun); clip-path: polygon(50% 0, 63% 36%, 100% 38%, 71% 60%, 82% 96%, 50% 75%, 18% 96%, 29% 60%, 0 38%, 37% 36%); opacity: 0; transition: transform 260ms steps(5), opacity 60ms; }
+.box .q.hit { background: var(--ql-dirt); color: transparent; box-shadow: none; }
+.box .q.hit::after { opacity: 1; transform: translateY(-36px); }
+.box img { position: absolute; top: 236px; width: 86px; height: 86px; image-rendering: pixelated; }
+.box .hero1 { left: 30px; } .box .hero2 { left: 136px; top: 270px; } .box .hero3 { left: 244px; }
+.box .hero2.up { animation: bump 360ms steps(6); }
+@keyframes bump { 45% { transform: translateY(-20px); } }
+.box .tag { position: absolute; left: 12px; bottom: 16px; padding: var(--space-2); border: 3px solid var(--ql-cyan); background: var(--ql-night); color: var(--ql-cyan); font-size: 9px; }
+.box .seal { position: absolute; right: 16px; bottom: 16px; width: 100px; height: 100px; padding-top: 20px; border: 4px dashed var(--ql-amber); border-radius: 50%; background: var(--ql-sun); box-shadow: 0 0 0 4px var(--ql-night); color: var(--ql-brown); font-size: 7px; line-height: 1.5; text-align: center; transform: rotate(10deg); }
 
 .trader { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: var(--space-8); align-items: center; padding: var(--space-12); color: var(--rt-ink); background: var(--rt-void); box-shadow: inset 0 0 0 2px var(--rt-gold), inset 0 0 0 8px var(--rt-void), inset 0 0 0 9px var(--rt-gold); border-radius: 28px; }
 .trader h3 { font: 600 clamp(1.6rem, 3vw, 2.5rem)/1.15 var(--font-grim); color: var(--rt-bright); }
@@ -187,6 +220,7 @@ footer :focus-visible { outline-color: var(--color-snow); }
 .dial p { grid-column: 1 / -1; font-size: 1rem; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
+@media (max-width: 1180px) { .card { grid-column: 1 / -1; } }
 @media (max-width: 820px) {
   .hero-text, .bench { grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
   h1 { font-size: clamp(3rem, 16vw, 6rem); line-height: 1; }
@@ -200,13 +234,16 @@ footer :focus-visible { outline-color: var(--color-snow); }
   .card.trader { display: flex; align-items: stretch; gap: 0; padding: var(--space-8) var(--space-6); }
   .card.trader .dial { margin-top: var(--space-6); }
   .keeper { right: var(--space-6); }
-  .card h3 img { width: 56px; height: 56px; }
+  .cadence .keeper, .reprise .keeper, .tempo .keeper { left: var(--space-4); }
+  .mascot, .reprise .mascot { width: 136px; margin-top: -76px; }
+  .card.quest { display: flex; }
+  .card .gamebox { --s: .7; align-self: center; margin: 0 0 var(--space-6); }
   #rope { height: 260px; }
   #preview { height: 360px; }
   #feet { height: 260px; }
   .line, .knit { padding-bottom: var(--space-24); }
 }
-@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active, .card .go:active, .card button:active { transform: none; } .card *, .card, .keeper.up { animation: none !important; transition: none !important; } .alert[data-late] { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active, .card .go:active, .card button:active { transform: none; } .card *, .card *::after, .card, .keeper.up { animation: none !important; transition: none !important; } .alert[data-late] { transform: none; } }
 </style>
 </head>
 <body>
@@ -237,8 +274,33 @@ footer :focus-visible { outline-color: var(--color-snow); }
 
         <article class="card cadence">
           <canvas class="keeper" data-yarn="10,11,12" data-pat="1" aria-hidden="true"></canvas>
-          <h3><img src="assets/cadence.png" alt="" width="64" height="64">Cadence</h3>
-          <p class="what">Your calendar, gently panicking on your behalf. A tiny Mac app that won’t let you be late for a meeting.</p>
+          <div class="intro">
+            <svg class="mascot" viewBox="-345 -345 720 630" aria-hidden="true">
+              <g transform="rotate(5.7)">
+                <rect x="-270" y="-250" width="540" height="500" rx="70" fill="#fff"/>
+                <path d="M-270 -128V-180a70 70 0 0 1 70 -70H200a70 70 0 0 1 70 70V-128Z" fill="#ff3b47"/>
+                <text id="cadsays" y="-158" text-anchor="middle" fill="#fff">LATE!</text>
+                <g fill="#3a3a4a"><rect x="-172" y="-320" width="44" height="110" rx="22"/><rect x="128" y="-320" width="44" height="110" rx="22"/></g>
+                <g fill="#6e6e82"><rect x="-160" y="-310" width="14" height="80" rx="7"/><rect x="140" y="-310" width="14" height="80" rx="7"/></g>
+                <g fill="#fff" stroke="#1d1d2b" stroke-width="9"><circle cx="-100" cy="38" r="88"/><circle cx="110" cy="25" r="74"/></g>
+                <g class="pupil" data-at="-100 38" data-r="38" transform="translate(-72 17)"><circle r="40" fill="#1d1d2b"/><circle cx="16" cy="-18" r="8" fill="#fff"/></g>
+                <g class="pupil" data-at="110 25" data-r="30" transform="translate(94 50)"><circle r="34" fill="#1d1d2b"/><circle cx="14" cy="-15" r="7" fill="#fff"/></g>
+                <path d="M-170 -72C-130 -84 -90 -116 -50 -104M55 -106C93 -118 132 -90 170 -78" fill="none" stroke="#1d1d2b" stroke-width="16" stroke-linecap="round"/>
+                <g transform="translate(0 12) scale(.92)">
+                  <g class="yell"><path d="M-85 130C-40 105 40 100 85 125C60 235 -60 240 -85 130Z" fill="#3b0a1e" stroke="#1d1d2b" stroke-width="8"/><path d="M-47 186C-30 160 36 160 50 184C30 214 -30 216 -47 186Z" fill="#ff6f91"/></g>
+                  <path class="phew" d="M-70 140Q0 205 70 137" fill="none" stroke="#1d1d2b" stroke-width="16" stroke-linecap="round"/>
+                  <g fill="#ff8fa3" opacity=".55"><ellipse cx="-190" cy="105" rx="35" ry="20"/><ellipse cx="205" cy="90" rx="35" ry="20"/></g>
+                </g>
+              </g>
+              <g class="sweat" fill="#4fc3ff">
+                <path transform="translate(312 -250) rotate(28) scale(1.1)" d="M0 -60C-10 -30 -45 40 0 40C45 40 10 -30 0 -60Z"/>
+                <path transform="translate(-305 -240) rotate(-28) scale(.8)" d="M0 -60C-10 -30 -45 40 0 40C45 40 10 -30 0 -60Z"/>
+                <path transform="translate(344 -130) rotate(52) scale(.7)" d="M0 -60C-10 -30 -45 40 0 40C45 40 10 -30 0 -60Z"/>
+              </g>
+            </svg>
+            <h3>Cadence</h3>
+            <p class="what">Your calendar, gently panicking on your behalf. A tiny Mac app that won’t let you be late for a meeting.</p>
+          </div>
           <div class="toy alert" id="alert">
             <p role="status"><strong>Starts in 0:30</strong>Sock inspection</p>
             <div><button type="button">Join</button><button type="button">Ignore it</button></div>
@@ -248,10 +310,28 @@ footer :focus-visible { outline-color: var(--color-snow); }
 
         <article class="card reprise" id="reprise">
           <canvas class="keeper" data-yarn="13,14,15" data-pat="6" aria-hidden="true"></canvas>
-          <h3><img src="assets/reprise.svg" alt="" width="64" height="64">Cadence Reprise</h3>
-          <p class="what">A little cassette that records the call, works out who said what, and writes the notes.</p>
+          <div class="intro">
+            <svg class="mascot" viewBox="1 6 62 52" aria-hidden="true">
+              <g transform="rotate(-3 32 32)">
+                <rect x="4" y="10" width="56" height="44" rx="10" fill="#2b2747"/>
+                <rect x="9" y="14" width="46" height="32" rx="6" fill="#fffdf8"/>
+                <path d="M9 22V20a6 6 0 0 1 6 -6H49a6 6 0 0 1 6 6V22Z" fill="#ff6f61"/>
+                <rect x="12" y="24.5" width="40" height="15" rx="7.5" fill="#1a1630"/>
+                <path d="M18 54L21 48.5H43L46 54Z" fill="#3a3560"/>
+                <g fill="#ff7a9a" opacity=".6"><ellipse cx="14.5" cy="43" rx="3" ry="1.6"/><ellipse cx="49.5" cy="43" rx="3" ry="1.6"/></g>
+                <g class="eyes"><circle cx="22" cy="32" r="6.5" fill="#fff"/><circle cx="42" cy="32" r="5.5" fill="#fff"/>
+                  <g class="pupil" data-at="22 32" data-r="2.6" transform="translate(23.6 30.8)"><circle r="3.2" fill="#1e1b2e"/><circle cx="1" cy="-1" r="1" fill="#fff"/></g>
+                  <g class="pupil" data-at="42 32" data-r="2.2" transform="translate(41 33.2)"><circle r="2.7" fill="#1e1b2e"/><circle cx=".84" cy="-.84" r=".84" fill="#fff"/></g></g>
+                <g class="reel" transform="translate(22 32)"><g><circle r="6.5" fill="#fff"/><circle r="2.47" fill="#1e1b2e"/><path d="M0 -3.25V-5.59M2.79 1.62L4.81 2.79M-2.79 1.62L-4.81 2.79" stroke="#1e1b2e" stroke-width="1.5" stroke-linecap="round"/></g></g><g class="reel" transform="translate(42 32)"><g><circle r="5.5" fill="#fff"/><circle r="2.09" fill="#1e1b2e"/><path d="M0 -2.75V-4.73M2.36 1.38L4.07 2.36M-2.36 1.38L-4.07 2.36" stroke="#1e1b2e" stroke-width="1.5" stroke-linecap="round"/></g></g>
+                <path d="M16.5 19.2Q21 17.6 25.5 18.6M38.5 18.6Q43 17.6 47.5 19.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+                <path d="M28.5 42.6Q32 45.6 35.5 42.6" fill="none" stroke="#3a1f2b" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+            </svg>
+            <h3>Cadence Reprise</h3>
+            <p class="what">A little cassette that records the call, works out who said what, and writes the notes.</p>
+          </div>
           <div class="toy tape">
-            <div class="reels"><i></i><button type="button">Play</button><i></i></div>
+            <button type="button">Play</button>
             <p role="status">Side A: the Monday waddle</p>
           </div>
           <div class="foot"><a class="go" href="https://reprise.patrick-mckinley.com/">Meet Reprise</a><span class="note">Beta coming soon</span></div>
@@ -259,8 +339,25 @@ footer :focus-visible { outline-color: var(--color-snow); }
 
         <article class="card tempo" id="tempo">
           <canvas class="keeper" data-yarn="16,17,18" data-pat="2" aria-hidden="true"></canvas>
-          <h3><img src="assets/tempo.svg" alt="" width="64" height="64">Cadence Tempo</h3>
-          <p class="what">One prioritised to-do list, made from your calendar, your meeting actions and whatever else you add.</p>
+          <div class="intro">
+            <svg class="mascot" viewBox="-345 -200 690 520" aria-hidden="true">
+              <g transform="rotate(-6)">
+                <path d="M-280 -100V190A280 68 0 0 0 280 190V-100Z" fill="#e6f5f1"/>
+                <g fill="#a9d3ca"><rect x="-262" y="-30" width="26" height="96" rx="13"/><rect x="236" y="-30" width="26" height="96" rx="13"/></g>
+                <path d="M-292 168V196A292 70 0 0 0 292 196V168A292 70 0 0 1 -292 168Z" fill="#2b6670"/>
+                <ellipse cy="-100" rx="294" ry="78" fill="#2b6670"/><ellipse cy="-106" rx="268" ry="62" fill="#fff"/>
+                <g class="stick" style="--flip:1"><g transform="translate(-150 270) rotate(137)"><path d="M0 0V240" stroke="#e0a458" stroke-width="30" stroke-linecap="round"/><path d="M-6 20V228" stroke="#f4cb8e" stroke-width="7" stroke-linecap="round"/><ellipse cy="-8" rx="22" ry="27" fill="#f2c47f"/></g></g><g class="stick" style="--flip:-1"><g transform="translate(150 270) rotate(-137)"><path d="M0 0V240" stroke="#e0a458" stroke-width="30" stroke-linecap="round"/><path d="M-6 20V228" stroke="#f4cb8e" stroke-width="7" stroke-linecap="round"/><ellipse cy="-8" rx="22" ry="27" fill="#f2c47f"/></g></g>
+                <g fill="#fff" stroke="#4e8f8c" stroke-width="12"><circle cx="-100" cy="52" r="60"/><circle cx="100" cy="52" r="60"/></g>
+                <g class="pupil" data-at="-100 52" data-r="22" transform="translate(-91 46)"><circle r="29" fill="#10323a"/><circle cx="9" cy="-10" r="8.5" fill="#fff"/></g>
+                <g class="pupil" data-at="100 52" data-r="22" transform="translate(109 46)"><circle r="29" fill="#10323a"/><circle cx="9" cy="-10" r="8.5" fill="#fff"/></g>
+                <g fill="#ff7a9a" opacity=".45"><ellipse cx="-186" cy="138" rx="32" ry="15"/><ellipse cx="186" cy="138" rx="32" ry="15"/></g>
+                <path d="M-36 128Q0 162 36 128" fill="none" stroke="#10323a" stroke-width="14" stroke-linecap="round"/>
+                <circle cx="249" cy="18" r="16" fill="#ffb020"/>
+              </g>
+            </svg>
+            <h3>Cadence Tempo</h3>
+            <p class="what">One prioritised to-do list, made from your calendar, your meeting actions and whatever else you add.</p>
+          </div>
           <ul class="toy todo">
             <li><button type="button" aria-pressed="false">Find the other sock</button></li>
             <li><button type="button" aria-pressed="false">Wash the other sock</button></li>
@@ -271,16 +368,29 @@ footer :focus-visible { outline-color: var(--color-snow); }
 
         <article class="card quest" id="quest">
           <img class="keeper" src="assets/fiftypifs.svg" alt="" width="128" height="128">
-          <h3>Quest Log</h3>
-          <p class="what">A project tracker you play. Every project is a game, every milestone is a level, and good enough gets you to the flagpole.</p>
-          <div class="toy world" role="group" aria-label="Three tasks to hit">
-            <button type="button" aria-pressed="false" aria-label="Task 1">?</button><button type="button" aria-pressed="false" aria-label="Task 2">?</button><button type="button" aria-pressed="false" aria-label="Task 3">?</button>
+          <div class="blurb">
+            <h3>Quest Log</h3>
+            <p class="what">A project tracker you play. Every project is a game, every milestone is a level, and good enough gets you to the flagpole.</p>
+            <div class="foot"><a class="go" href="https://tasks.patrick-mckinley.com/">Play Quest Log</a><span class="note" role="status">Free, in your browser</span></div>
           </div>
-          <div class="foot"><a class="go" href="https://tasks.patrick-mckinley.com/">Play Quest Log</a><span class="note" role="status">Free, in your browser</span></div>
+          <button class="gamebox" type="button" aria-label="Hit the question blocks on the Quest Log box">
+            <span class="box">
+              <span class="front">
+                <span class="banner"><span>16-BIT</span><span>1 PLAYER</span><span>SAVE TO GITHUB</span></span>
+                <span class="logo">QUEST<br>LOG</span><span class="sub">THE PROJECT ADVENTURE</span>
+                <span class="cloud"></span><span class="cloud two"></span>
+                <span class="q">?</span><span class="q two">?</span>
+                <img class="hero1" src="assets/quest-hero-1.svg" alt=""><img class="hero2" src="assets/quest-hero-2.svg" alt=""><img class="hero3" src="assets/quest-hero-3.svg" alt="">
+                <span class="tag">WORLD 1-1</span>
+                <span class="seal">OFFICIAL<br>SEAL OF<br>GETTING<br>THINGS<br>DONE</span>
+              </span>
+              <span class="spine"></span>
+            </span>
+          </button>
         </article>
 
         <article class="card trader">
-          <canvas class="keeper" data-yarn="19,20,21" data-pat="4" aria-hidden="true"></canvas>
+          <canvas class="keeper captain" data-yarn="19,20,21" data-pat="4" aria-hidden="true"></canvas>
           <div>
             <h3>Rogue Trader Build Tracker</h3>
             <p class="what">Pick a level and see which ability, talent or stat everyone in your party should take. It works offline, deep in the void.</p>
@@ -594,8 +704,29 @@ footer :focus-visible { outline-color: var(--color-snow); }
   function knitKeepers() { keepers.forEach(k => { k.s = fit(k.el); k.sock = sprite(k.pat, K * k.s.d, 1100, 70 + k.i); drawKeeper(k, 0); }); }
   function drawKeeper(k, hop) {
     const { g, w, h } = k.s; g.clearRect(0, 0, w, h);
-    g.save(); g.translate(w / 2, h - 2 - hop * .5); g.scale(K, K); drawPenguin(g, k, k.look, hop); g.restore();
+    g.save(); g.translate(w / 2, h - 2 - hop * .5); g.scale(K, K); drawPenguin(g, k, k.look, hop); if (k.el.classList.contains('captain')) dressCaptain(g, k); g.restore();
   }
+  // The tracker has no mascot of its own, so its keeper gets a captain's hat, sash and epaulettes.
+  const GOLD = tok('--rt-gold'), BRIGHT = tok('--rt-bright'), BLOOD = tok('--rt-blood'), VOID = tok('--rt-panel');
+  function dressCaptain(g, k) {
+    const top = -118 * k.tall, x = k.look[0] * 3, y = k.look[1];
+    g.save(); g.beginPath(); g.ellipse(k.look[0] * 1.5, top * .43, 22, 30 * k.tall, 0, 0, 7); g.clip();
+    g.lineCap = 'butt'; g.strokeStyle = GOLD; g.lineWidth = 12; g.beginPath(); g.moveTo(-26, top * .68); g.lineTo(26, top * .2); g.stroke();
+    g.strokeStyle = BLOOD; g.lineWidth = 8; g.stroke(); g.restore();
+    for (const side of [-1, 1]) {
+      g.save(); g.translate(side * 28, top * .6); g.rotate(side * .35);
+      g.strokeStyle = GOLD; g.lineWidth = 2.2; g.lineCap = 'round';
+      for (let i = -3; i <= 3; i++) { g.beginPath(); g.moveTo(i * 2.8, 0); g.lineTo(i * 3.1, 8); g.stroke(); }
+      g.fillStyle = BRIGHT; g.beginPath(); g.ellipse(0, -1, 11, 4.5, 0, 0, 7); g.fill(); g.restore();
+    }
+    g.save(); g.translate(x, top + 11 + y); g.rotate(-.06);
+    g.beginPath(); g.moveTo(-37, 3); g.quadraticCurveTo(-30, -8, -20, -14); g.quadraticCurveTo(0, -38, 20, -14); g.quadraticCurveTo(30, -8, 37, 3); g.quadraticCurveTo(0, -9, -37, 3); g.closePath();
+    g.fillStyle = VOID; g.fill(); g.strokeStyle = GOLD; g.lineWidth = 2.6; g.lineJoin = 'round'; g.stroke();
+    g.fillStyle = BLOOD; g.beginPath(); g.arc(0, -14, 5.5, 0, 7); g.fill(); g.strokeStyle = BRIGHT; g.lineWidth = 2; g.stroke();
+    g.restore();
+  }
+  // The products' googly eyes follow the pointer, as they do in the apps.
+  const pupils = [...document.querySelectorAll('.pupil')].map(el => ({ el, svg: el.ownerSVGElement, at: el.dataset.at.split(' ').map(Number), r: +el.dataset.r }));
   let kRun = false, kMouse = null;
   function keeperTick(now) {
     let live = false;
@@ -615,19 +746,20 @@ footer :focus-visible { outline-color: var(--color-snow); }
   const kHop = card => { const k = keepers.find(k => card.contains(k.el)); if (k && !still.matches && k.t0 < 0) { k.t0 = performance.now(); kWake(); } };
   const kSeen = new IntersectionObserver(es => es.forEach(e => { keepers.find(k => k.el === e.target).on = e.isIntersecting; }));
   keepers.forEach(k => kSeen.observe(k.el));
-  addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && keepers.some(k => k.on)) { kMouse = [e.clientX, e.clientY]; kWake(); } }, { passive: true });
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && keepers.some(k => k.on)) { kMouse = [e.clientX, e.clientY]; kWake(); for (const p of pupils) { const b = p.svg.getBoundingClientRect(), dx = e.clientX - b.left - b.width / 2, dy = e.clientY - b.top - b.height / 2, l = Math.max(60, Math.hypot(dx, dy)); p.el.setAttribute('transform', `translate(${p.at[0] + dx / l * p.r} ${p.at[1] + dy / l * p.r})`); } } }, { passive: true });
   const replay = (el, c) => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
 
   { // Cadence: ignore the alert and it gets upset
     const a = $('alert'), msg = a.querySelector('p'), [join, ignore] = a.querySelectorAll('button');
+    const card = a.parentNode, face = card.querySelector('.mascot'), says = $('cadsays');
     const stages = [['Starts in 0:30', 'Sock inspection'], ['Started', 'Sock inspection'], ['You’re late', 'Sock inspection'], ['They’re waiting for you', 'All fifty of them']];
     let n = 0;
-    const show = (t, sub) => { msg.firstElementChild.textContent = t; msg.lastChild.textContent = sub; a.dataset.late = n; ignore.hidden = n === 3; };
-    ignore.onclick = () => { n++; show(...stages[n]); replay(a, 'shake'); if (n === 3) join.focus(); kHop(a.parentNode); };
-    join.onclick = () => { if (join.textContent === 'Again') { n = 0; join.textContent = 'Join'; return show(...stages[0]); } const late = n; n = 0; show(late > 1 ? 'You made it. Just.' : 'You’re on time', 'Cadence can breathe again'); ignore.hidden = true; join.textContent = 'Again'; kHop(a.parentNode); };
+    const show = (t, sub) => { msg.firstElementChild.textContent = t; msg.lastChild.textContent = sub; a.dataset.late = card.dataset.late = n; ignore.hidden = n === 3; card.classList.remove('calm'); says.textContent = ['LATE!', 'NOW!', 'LATE!', 'HELP!'][n]; };
+    ignore.onclick = () => { n++; show(...stages[n]); replay(a, 'shake'); replay(face, 'shake'); if (n === 3) join.focus(); kHop(a.parentNode); };
+    join.onclick = () => { if (join.textContent === 'Again') { n = 0; join.textContent = 'Join'; return show(...stages[0]); } const late = n; n = 0; show(late > 1 ? 'You made it. Just.' : 'You’re on time', 'Cadence can breathe again'); ignore.hidden = true; card.classList.add('calm'); says.textContent = 'PHEW'; join.textContent = 'Again'; kHop(a.parentNode); };
   }
   { // Reprise: play the tape
-    const c = $('reprise'), b = c.querySelector('.reels button'), out = c.querySelector('.tape p');
+    const c = $('reprise'), b = c.querySelector('.tape button'), out = c.querySelector('.tape p');
     const lines = ['Pip: Has anyone seen my left sock?', 'Waddles: Define “seen”.', 'Pip: You’re wearing it.', 'Action: Waddles to return one sock by Friday'];
     let t;
     const stop = last => { clearInterval(t); c.classList.remove('playing'); b.textContent = 'Play'; if (last) out.textContent = last; };
@@ -638,18 +770,19 @@ footer :focus-visible { outline-color: var(--color-snow); }
     };
   }
   { // Tempo: every tick is a drum hit
-    const c = $('tempo'), all = [...c.querySelectorAll('.todo button')], icon = c.querySelector('h3 img'), note = c.querySelector('.note');
+    const c = $('tempo'), all = [...c.querySelectorAll('.todo button')], icon = c.querySelector('.mascot'), note = c.querySelector('.note');
     all.forEach(b => b.onclick = () => {
       b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); replay(icon, 'drum');
       const done = all.every(x => x.getAttribute('aria-pressed') === 'true'); note.textContent = done ? 'Ba-dum tss' : 'Being built now'; if (done) kHop(c);
     });
   }
   { // Quest Log: hit the blocks
-    const c = $('quest'), all = [...c.querySelectorAll('.world button')], hero = c.querySelector('.keeper'), note = c.querySelector('.note');
-    all.forEach(b => b.onclick = () => {
-      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); replay(hero, 'up');
-      note.textContent = all.every(x => x.getAttribute('aria-pressed') === 'true') ? 'Good enough. Level clear' : 'Free, in your browser';
-    });
+    const c = $('quest'), qs = [...c.querySelectorAll('.q')], jumper = c.querySelector('.hero2'), keeper = c.querySelector('.keeper'), note = c.querySelector('.note');
+    let n = 0;
+    c.querySelector('.gamebox').onclick = () => {
+      n = (n + 1) % 3; qs.forEach((q, i) => q.classList.toggle('hit', i < n)); if (n) replay(jumper, 'up'); if (n === 2) replay(keeper, 'up');
+      note.textContent = n === 2 ? 'Good enough. Level clear' : 'Free, in your browser';
+    };
   }
   { // Rogue Trader: 55 levels of it
     const d = $('dial'), [down, up] = d.querySelectorAll('button'), out = d.querySelector('output'), line = d.querySelector('p'); let n = 1;

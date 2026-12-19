@@ -229,12 +229,15 @@ footer :focus-visible { outline-color: var(--color-snow); }
   .lost .btn { min-height: 44px; padding: var(--space-2) var(--space-4); font-size: 1rem; }
   .kinds { grid-template-columns: minmax(0, 1fr); }
   .jobs { padding-block: var(--space-24); }
-  .cards { margin-top: 156px; row-gap: 156px; }
+  .cards { margin-top: 112px; row-gap: 88px; }
   .card, .card.trader { grid-column: 1 / -1; padding: var(--space-6); }
   .card.trader { display: flex; align-items: stretch; gap: 0; padding: var(--space-8) var(--space-6); }
   .card.trader .dial { margin-top: var(--space-6); }
-  .keeper { right: var(--space-6); }
-  .cadence .keeper, .reprise .keeper, .tempo .keeper { left: var(--space-4); }
+  .keeper { right: var(--space-6); width: 88px; height: 94px; }
+  .keeper.captain { height: 117px; }
+  .quest .keeper { width: 80px; height: 80px; }
+  .cadence .keeper, .reprise .keeper, .tempo .keeper { left: var(--space-6); }
+  .card.trader { margin-top: var(--space-3); }
   .mascot, .reprise .mascot { width: 136px; margin-top: -76px; }
   .card.quest { display: flex; }
   .card .gamebox { --s: .7; align-self: center; margin: 0 0 var(--space-6); }
@@ -700,11 +703,10 @@ footer :focus-visible { outline-color: var(--color-snow); }
     const [a, b, d] = el.dataset.yarn.split(',').map(Number), f = PATTERNS[el.dataset.pat];
     return { el, i, pat: Array.from({ length: ROWS * COLS }, (_, n) => f(n / COLS | 0, n % COLS, a, b, d)), tall: .95 + i * .02, flap: .1, look: [0, 0], land: 0, blink: false, bare: false, t0: -1, on: true };
   });
-  const K = 1.16;
-  function knitKeepers() { keepers.forEach(k => { k.s = fit(k.el); k.sock = sprite(k.pat, K * k.s.d, 1100, 70 + k.i); drawKeeper(k, 0); }); }
+  function knitKeepers() { keepers.forEach(k => { k.s = fit(k.el); k.k = k.s.w / 129; k.sock = sprite(k.pat, k.k * k.s.d, 1100, 70 + k.i); drawKeeper(k, 0); }); }
   function drawKeeper(k, hop) {
     const { g, w, h } = k.s; g.clearRect(0, 0, w, h);
-    g.save(); g.translate(w / 2, h - 2 - hop * .5); g.scale(K, K); drawPenguin(g, k, k.look, hop); if (k.el.classList.contains('captain')) dressCaptain(g, k); g.restore();
+    g.save(); g.translate(w / 2, h - 2 - hop * .43 * k.k); g.scale(k.k, k.k); drawPenguin(g, k, k.look, hop); if (k.el.classList.contains('captain')) dressCaptain(g, k); g.restore();
   }
   // The tracker has no mascot of its own, so its keeper gets a captain's hat, sash and epaulettes.
   const GOLD = tok('--rt-gold'), BRIGHT = tok('--rt-bright'), BLOOD = tok('--rt-blood'), VOID = tok('--rt-panel');

@@ -5,13 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fifty Penguins In Fuzzy Socks</title>
 <meta name="description" content="FiftyPiFS is where Patrick's curiosity projects live. There are penguins. They have socks.">
+<link rel="icon" href="assets/fiftypifs.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Cinzel:wght@600&family=Press+Start+2P&family=Schibsted+Grotesk:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* Hallmark · v2.0.0 · genre: playful · theme: custom · idea: "the name is the page: fifty real penguins, a hundred knitted socks, one missing" · vibe: "antarctic dusk, hand knitted, slightly daft" · hero: headline over the colony · surface: colour-blocked pink, ice, marigold, ink */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V5 · weakest: R, ten yarn colours; kept them inside the socks and left the chrome in ink */
 /* Hallmark · waive 80 · the penguins are drawn live in canvas · the penguins are the name of the place, not an illustration of it */
+/* Hallmark · five type families on purpose · each project card uses its own product typeface */
 /* Hallmark · waive 82 · fifty penguins, each wearing a different sock pattern · the name promises fifty penguins and visitors will count */
 :root {
   --color-sky: #f7a9c0;
@@ -23,6 +25,16 @@
   --color-beak: #f08a24;
   --yarn-0: #e5442f; --yarn-1: #f5b21a; --yarn-2: #7fd1ae; --yarn-3: #1f8a5b; --yarn-4: #58a9e0;
   --yarn-5: #2f4391; --yarn-6: #b79ceb; --yarn-7: #ef6fa3; --yarn-8: #fbf3e4; --yarn-9: #7a2650;
+  --cad-hot: #ff5a6e; --cad-mid: #ff8f4d; --cad-sun: #ffc53a; --cad-red: #c81e2b; --cad-paper: #fffdfc; --cad-ray: rgb(255 255 255 / .13);
+  --rep-shell: #2b2747; --rep-deep: #1a1630; --rep-label: #fffdf8; --rep-band: #ff6f61; --rep-blue: #4f7bff; --rep-teal: #22d3c5;
+  --tem-deep: #0b4450; --tem-teal: #14776c; --tem-shell: #f5fcfa; --tem-amber: #ffb020; --tem-mint: #a9d3ca;
+  --ql-night: #1a1c2c; --ql-sky: #5c94fc; --ql-gold: #feae34; --ql-sun: #fee761; --ql-grass: #63c74d; --ql-dirt: #b0724f; --ql-paper: #f4f4f4;
+  --rt-void: #0f0d0b; --rt-panel: #1d1816; --rt-gold: #c9a44c; --rt-bright: #e8c468; --rt-ink: #e8dcc4; --rt-blood: #8b1a1a;
+  --color-line: #a8d5ef;
+  --font-app: -apple-system, "SF Pro Display", "Segoe UI", sans-serif;
+  --font-round: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", sans-serif;
+  --font-pixel: "Press Start 2P", ui-monospace, monospace;
+  --font-grim: "Cinzel", Georgia, serif;
   --font-display: "Bagel Fat One", "Arial Rounded MT Bold", sans-serif;
   --font-body: "Schibsted Grotesk", "Helvetica Neue", sans-serif;
   --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px; --space-6: 24px;
@@ -59,7 +71,8 @@ a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 5px; 
 .btn.quiet:hover { background: var(--color-snow); }
 
 nav { display: flex; justify-content: space-between; align-items: center; padding-block: var(--space-6); }
-nav .name { font: 400 1.375rem/1 var(--font-display); }
+nav .name { display: flex; align-items: center; gap: var(--space-2); font: 400 1.375rem/1 var(--font-display); }
+nav .name img { width: 40px; height: 40px; image-rendering: pixelated; }
 nav a { font-weight: 500; }
 
 .hero { position: relative; background: linear-gradient(var(--color-sky) 0 0) top / 100% 62% no-repeat var(--color-ice); }
@@ -71,7 +84,7 @@ nav a { font-weight: 500; }
 .lost canvas { width: 72px; height: 64px; flex: none; }
 .lost p { font-weight: 500; max-width: 34ch; }
 
-.line { background: var(--color-ice); padding-block: var(--space-32); }
+.line { background: var(--color-line); padding-block: var(--space-32); }
 .line h2 { max-width: 13ch; }
 .rope { position: relative; margin-top: var(--space-12); }
 #rope { width: 100%; height: 440px; cursor: grab; touch-action: pan-y; }
@@ -96,6 +109,82 @@ nav a { font-weight: 500; }
 footer { background: var(--color-ink); color: var(--color-snow); padding-block: var(--space-8); }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-4); }
 footer :focus-visible { outline-color: var(--color-snow); }
+
+/* Projects: one shared shape, five different worlds. A penguin stands on each card. */
+.jobs { background: var(--color-ice); padding-block: var(--space-32); }
+.cards { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--space-6); row-gap: 148px; margin-top: 172px; }
+.card { position: relative; display: flex; flex-direction: column; min-width: 0; padding: var(--space-8); border-radius: 28px; }
+.card h3 { display: flex; align-items: center; gap: var(--space-3); text-wrap: balance; }
+.card h3 img { width: 64px; height: 64px; margin: calc(-1 * var(--space-1)); }
+.card .what { margin-top: var(--space-4); max-width: 42ch; text-wrap: pretty; }
+.card .note { font-size: 1rem; }
+.card .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-6); margin-top: auto; padding-top: var(--space-6); }
+.card button, .card .go { font-family: inherit; cursor: pointer; }
+.card .go { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: var(--space-3) var(--space-6); border: 0; border-radius: 24px; font-weight: 500; font-size: 1.0625rem; line-height: 1.2; text-decoration: none; transition: transform 140ms var(--ease); }
+.card .go:active, .card button:active { transform: scale(.97); }
+.keeper { position: absolute; bottom: calc(100% - 5px); right: var(--space-12); width: 150px; height: 160px; pointer-events: none; }
+.toy { margin-top: var(--space-6); }
+
+.cadence { grid-column: span 7; color: var(--color-ink); background: repeating-conic-gradient(from 8deg at 78% 20%, var(--cad-ray) 0 12deg, transparent 12deg 24deg), linear-gradient(135deg, var(--cad-hot), var(--cad-mid) 55%, var(--cad-sun)); }
+.cadence h3 { font-family: var(--font-app); font-weight: 600; letter-spacing: -.02em; }
+.cadence .go { background: var(--color-ink); color: var(--cad-paper); }
+.alert { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-6); border-radius: 18px; background: var(--cad-paper); transition: background-color 200ms var(--ease), color 200ms var(--ease), transform 200ms var(--ease); }
+.alert p { font-size: 1rem; }
+.alert strong { display: block; font: 600 1.625rem/1.2 var(--font-app); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.alert div { display: flex; gap: var(--space-2); }
+.alert button { min-height: 44px; padding: var(--space-2) var(--space-4); border: 0; border-radius: 12px; font-size: 1rem; font-weight: 500; background: var(--cad-red); color: var(--cad-paper); }
+.alert button + button { background: transparent; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.alert[data-late="1"] { transform: rotate(-.8deg); }
+.alert[data-late="2"] { background: var(--color-ink); color: var(--cad-paper); transform: rotate(1.4deg); }
+.alert[data-late="3"] { background: var(--cad-red); color: var(--cad-paper); transform: rotate(-2.4deg); }
+.alert[data-late="3"] button:first-child { background: var(--cad-paper); color: var(--cad-red); }
+.alert.shake { animation: shake 320ms linear; }
+@keyframes shake { 20%, 60% { translate: -7px 0; } 40%, 80% { translate: 7px 0; } }
+
+.reprise { grid-column: span 5; background: var(--rep-shell); color: var(--rep-label); }
+.reprise h3 { font-family: var(--font-app); font-weight: 600; letter-spacing: -.02em; }
+.reprise .go { background: var(--rep-label); color: var(--rep-shell); }
+.reprise :focus-visible, .tempo :focus-visible, .quest :focus-visible, .trader :focus-visible { outline-color: currentColor; }
+.tape { border-radius: 14px; background: linear-gradient(var(--rep-band) 0 14px, var(--rep-label) 14px); color: var(--rep-deep); padding: var(--space-6) var(--space-4) var(--space-4); }
+.reels { display: flex; align-items: center; justify-content: space-between; height: 60px; padding-inline: var(--space-3); border-radius: 30px; background: var(--rep-deep); }
+.reels i { width: 40px; height: 40px; border-radius: 20px; background: conic-gradient(var(--rep-label) 0 40deg, var(--rep-blue) 40deg 120deg, var(--rep-label) 120deg 160deg, var(--rep-blue) 160deg 240deg, var(--rep-label) 240deg 280deg, var(--rep-blue) 280deg); box-shadow: inset 0 0 0 5px var(--rep-label); }
+.reels button { min-height: 44px; padding-inline: var(--space-4); border: 0; background: transparent; color: var(--rep-label); font-size: 1rem; font-weight: 500; }
+.playing .reels i { animation: reel 2s linear infinite; }
+@keyframes reel { to { rotate: -360deg; } }
+.tape p { min-height: 3em; margin-top: var(--space-3); font-size: 1rem; }
+
+.tempo { grid-column: span 5; background: linear-gradient(var(--tem-teal), var(--tem-deep)); color: var(--tem-shell); }
+.tempo h3 { font-family: var(--font-round); font-weight: 600; }
+.tempo .go { background: var(--tem-shell); color: var(--tem-deep); }
+.todo { display: grid; gap: var(--space-2); padding: 0; list-style: none; margin-bottom: 0; }
+.todo button { display: flex; align-items: center; gap: var(--space-3); width: 100%; min-height: 48px; padding: var(--space-2) var(--space-4); border: 0; border-radius: 14px; background: var(--tem-shell); color: var(--tem-deep); font-size: 1rem; text-align: left; }
+.todo button::before { content: ""; flex: none; width: 22px; height: 22px; border-radius: 11px; border: 2.5px solid var(--tem-teal); }
+.todo button[aria-pressed="true"] { background: var(--tem-mint); text-decoration: line-through; }
+.todo button[aria-pressed="true"]::before { background: var(--tem-amber); border-color: var(--tem-deep); }
+.drum { animation: drum 180ms var(--ease); }
+@keyframes drum { 40% { transform: translateY(5px) rotate(-7deg); } }
+
+.quest { grid-column: span 7; color: var(--ql-paper); background: var(--ql-night); box-shadow: inset 0 0 0 4px var(--ql-night); overflow: visible; }
+.quest h3 { font: 400 clamp(1.25rem, 2.3vw, 1.75rem)/1.4 var(--font-pixel); color: var(--ql-sun); text-shadow: 3px 3px 0 var(--ql-dirt); }
+.quest .go { border-radius: 4px; background: var(--ql-grass); color: var(--ql-night); box-shadow: 0 0 0 4px var(--ql-paper); margin: var(--space-1); }
+.quest .keeper { width: 128px; height: 128px; bottom: calc(100% - 4px); image-rendering: pixelated; }
+.quest .keeper.up { animation: hop 420ms steps(6); }
+@keyframes hop { 50% { transform: translateY(-40px); } }
+.world { position: relative; display: flex; align-items: flex-start; justify-content: center; gap: var(--space-4); height: 168px; padding-top: 56px; border-radius: 8px; overflow: clip; background: linear-gradient(var(--ql-sky) 0 132px, var(--ql-grass) 132px 144px, var(--ql-dirt) 144px); }
+.world button { position: relative; width: 52px; height: 52px; padding: 0; border: 4px solid var(--ql-night); border-radius: 2px; background: var(--ql-gold); color: var(--ql-night); font: 400 1.25rem/1 var(--font-pixel); }
+.world button[aria-pressed="true"] { background: var(--ql-dirt); color: transparent; }
+.world button::after { content: ""; position: absolute; left: 8px; top: -8px; width: 28px; height: 28px; background: var(--ql-sun); clip-path: polygon(50% 0, 63% 36%, 100% 38%, 71% 60%, 82% 96%, 50% 75%, 18% 96%, 29% 60%, 0 38%, 37% 36%); opacity: 0; transition: transform 260ms steps(5), opacity 60ms; }
+.world button[aria-pressed="true"]::after { opacity: 1; transform: translateY(-34px); }
+
+.trader { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); column-gap: var(--space-8); align-items: center; padding: var(--space-12); color: var(--rt-ink); background: var(--rt-void); box-shadow: inset 0 0 0 2px var(--rt-gold), inset 0 0 0 8px var(--rt-void), inset 0 0 0 9px var(--rt-gold); border-radius: 28px; }
+.trader h3 { font: 600 clamp(1.6rem, 3vw, 2.5rem)/1.15 var(--font-grim); color: var(--rt-bright); }
+.trader .go { border-radius: 4px; background: var(--rt-gold); color: var(--rt-void); font-family: var(--font-grim); font-weight: 600; }
+.trader .note { color: var(--rt-ink); }
+.dial { display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; align-items: center; gap: var(--space-4); padding: var(--space-8) var(--space-6); margin: 0; background: var(--rt-panel); border-top: 2px solid var(--rt-blood); text-align: center; }
+.dial button:disabled { opacity: .4; cursor: default; }
+.dial button { width: 56px; height: 56px; padding: 0; border: 1px solid var(--rt-gold); border-radius: 2px; background: var(--rt-void); color: var(--rt-bright); font: 600 1.75rem/1 var(--font-grim); }
+.dial output { font: 600 5.5rem/1 var(--font-grim); color: var(--rt-bright); font-variant-numeric: tabular-nums; }
+.dial p { grid-column: 1 / -1; font-size: 1rem; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 @media (max-width: 820px) {
@@ -105,18 +194,25 @@ footer :focus-visible { outline-color: var(--color-snow); }
   .lost p { font-size: 1rem; line-height: 1.35; }
   .lost .btn { min-height: 44px; padding: var(--space-2) var(--space-4); font-size: 1rem; }
   .kinds { grid-template-columns: minmax(0, 1fr); }
+  .jobs { padding-block: var(--space-24); }
+  .cards { margin-top: 156px; row-gap: 156px; }
+  .card, .card.trader { grid-column: 1 / -1; padding: var(--space-6); }
+  .card.trader { display: flex; align-items: stretch; gap: 0; padding: var(--space-8) var(--space-6); }
+  .card.trader .dial { margin-top: var(--space-6); }
+  .keeper { right: var(--space-6); }
+  .card h3 img { width: 56px; height: 56px; }
   #rope { height: 260px; }
   #preview { height: 360px; }
   #feet { height: 260px; }
   .line, .knit { padding-bottom: var(--space-24); }
 }
-@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:active, .card .go:active, .card button:active { transform: none; } .card *, .card, .keeper.up { animation: none !important; transition: none !important; } .alert[data-late] { transform: none; } }
 </style>
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
-    <nav aria-label="Main"><span class="name">FiftyPiFS</span><a href="https://github.com/FiftyPiFS">GitHub</a></nav>
+    <nav aria-label="Main"><span class="name"><img src="assets/fiftypifs.svg" alt="" width="40" height="40">FiftyPiFS</span><a href="https://github.com/FiftyPiFS">GitHub</a></nav>
     <div class="hero-text">
       <h1>Fifty penguins in fuzzy socks</h1>
       <div class="hero-side">
@@ -134,6 +230,71 @@ footer :focus-visible { outline-color: var(--color-snow); }
 </header>
 
 <main>
+  <section class="jobs">
+    <div class="wrap">
+      <h2>Five of them have jobs</h2>
+      <div class="cards">
+
+        <article class="card cadence">
+          <canvas class="keeper" data-yarn="10,11,12" data-pat="1" aria-hidden="true"></canvas>
+          <h3><img src="assets/cadence.png" alt="" width="64" height="64">Cadence</h3>
+          <p class="what">Your calendar, gently panicking on your behalf. A tiny Mac app that won’t let you be late for a meeting.</p>
+          <div class="toy alert" id="alert">
+            <p role="status"><strong>Starts in 0:30</strong>Sock inspection</p>
+            <div><button type="button">Join</button><button type="button">Ignore it</button></div>
+          </div>
+          <div class="foot"><a class="go" href="https://cadence.patrick-mckinley.com/">Get Cadence</a><span class="note">Free for Mac</span></div>
+        </article>
+
+        <article class="card reprise" id="reprise">
+          <canvas class="keeper" data-yarn="13,14,15" data-pat="6" aria-hidden="true"></canvas>
+          <h3><img src="assets/reprise.svg" alt="" width="64" height="64">Cadence Reprise</h3>
+          <p class="what">A little cassette that records the call, works out who said what, and writes the notes.</p>
+          <div class="toy tape">
+            <div class="reels"><i></i><button type="button">Play</button><i></i></div>
+            <p role="status">Side A: the Monday waddle</p>
+          </div>
+          <div class="foot"><a class="go" href="https://reprise.patrick-mckinley.com/">Meet Reprise</a><span class="note">Beta coming soon</span></div>
+        </article>
+
+        <article class="card tempo" id="tempo">
+          <canvas class="keeper" data-yarn="16,17,18" data-pat="2" aria-hidden="true"></canvas>
+          <h3><img src="assets/tempo.svg" alt="" width="64" height="64">Cadence Tempo</h3>
+          <p class="what">One prioritised to-do list, made from your calendar, your meeting actions and whatever else you add.</p>
+          <ul class="toy todo">
+            <li><button type="button" aria-pressed="false">Find the other sock</button></li>
+            <li><button type="button" aria-pressed="false">Wash the other sock</button></li>
+            <li><button type="button" aria-pressed="false">Lose the first sock</button></li>
+          </ul>
+          <div class="foot"><a class="go" href="https://github.com/lilmuckers/tempo-cadence">See the code</a><span class="note" role="status">Being built now</span></div>
+        </article>
+
+        <article class="card quest" id="quest">
+          <img class="keeper" src="assets/fiftypifs.svg" alt="" width="128" height="128">
+          <h3>Quest Log</h3>
+          <p class="what">A project tracker you play. Every project is a game, every milestone is a level, and good enough gets you to the flagpole.</p>
+          <div class="toy world" role="group" aria-label="Three tasks to hit">
+            <button type="button" aria-pressed="false" aria-label="Task 1">?</button><button type="button" aria-pressed="false" aria-label="Task 2">?</button><button type="button" aria-pressed="false" aria-label="Task 3">?</button>
+          </div>
+          <div class="foot"><a class="go" href="https://tasks.patrick-mckinley.com/">Play Quest Log</a><span class="note" role="status">Free, in your browser</span></div>
+        </article>
+
+        <article class="card trader">
+          <canvas class="keeper" data-yarn="19,20,21" data-pat="4" aria-hidden="true"></canvas>
+          <div>
+            <h3>Rogue Trader Build Tracker</h3>
+            <p class="what">Pick a level and see which ability, talent or stat everyone in your party should take. It works offline, deep in the void.</p>
+            <div class="foot"><a class="go" href="https://rt.patrick-mckinley.com/">Open the tracker</a><span class="note">An unofficial fan tool for Warhammer 40,000: Rogue Trader</span></div>
+          </div>
+          <div class="toy dial" id="dial">
+            <button type="button" aria-label="Level down">−</button><output aria-label="Level">1</output><button type="button" aria-label="Level up">+</button>
+            <p>A humble beginning</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section class="line">
     <div class="wrap">
       <h2>What comes out in the wash</h2>
@@ -192,6 +353,9 @@ footer :focus-visible { outline-color: var(--color-snow); }
     return Math.round(k > 0 ? v + (255 - v) * k : v * (1 + k)).toString(16).padStart(2, '0');
   }).join('');
   const SHADES = YARN.map(y => [shade(y, -.24), shade(y, -.1), y, shade(y, .14), shade(y, .3)]);
+  // Yarns 10 and up belong to the products, and only their keepers wear them.
+  ['--cad-red', '--cad-sun', '--cad-paper', '--rep-band', '--rep-blue', '--rep-teal', '--tem-teal', '--tem-amber', '--tem-shell', '--rt-gold', '--rt-blood', '--rt-ink']
+    .forEach(n => { const y = tok(n); SHADES.push([shade(y, -.24), shade(y, -.1), y, shade(y, .14), shade(y, .3)]); });
 
   /* Knitting: a pattern is 10 rows of 8 stitches, each a yarn index. */
   const PATTERNS = [
@@ -421,6 +585,85 @@ footer :focus-visible { outline-color: var(--color-snow); }
     const b = birds[Math.random() * 50 | 0]; b.blink = true; wake(); setTimeout(() => { b.blink = false; wake(); }, 140);
   }, 700);
 
+  /* Keepers: one penguin per project, in that product's colours. */
+  const keepers = [...document.querySelectorAll('canvas.keeper')].map((el, i) => {
+    const [a, b, d] = el.dataset.yarn.split(',').map(Number), f = PATTERNS[el.dataset.pat];
+    return { el, i, pat: Array.from({ length: ROWS * COLS }, (_, n) => f(n / COLS | 0, n % COLS, a, b, d)), tall: .95 + i * .02, flap: .1, look: [0, 0], land: 0, blink: false, bare: false, t0: -1, on: true };
+  });
+  const K = 1.16;
+  function knitKeepers() { keepers.forEach(k => { k.s = fit(k.el); k.sock = sprite(k.pat, K * k.s.d, 1100, 70 + k.i); drawKeeper(k, 0); }); }
+  function drawKeeper(k, hop) {
+    const { g, w, h } = k.s; g.clearRect(0, 0, w, h);
+    g.save(); g.translate(w / 2, h - 2 - hop * .5); g.scale(K, K); drawPenguin(g, k, k.look, hop); g.restore();
+  }
+  let kRun = false, kMouse = null;
+  function keeperTick(now) {
+    let live = false;
+    for (const k of keepers) {
+      if (!k.on) continue;
+      let hop = 0; k.land = 0;
+      if (k.t0 >= 0) { const t = (now - k.t0) / 420; if (t < 1) { hop = 4 * t * (1 - t) * 30; live = true; } else if (t < 1.35) { k.land = Math.sin((t - 1) / .35 * Math.PI); live = true; } else k.t0 = -1; }
+      if (kMouse) {
+        const r = k.el.getBoundingClientRect(), dx = kMouse[0] - r.left - r.width / 2, dy = kMouse[1] - r.top - 40, l = Math.hypot(dx, dy) || 1, f = Math.min(1, l / 60);
+        [dx / l * f, dy / l * f].forEach((v, a) => { const d = v - k.look[a]; if (still.matches || Math.abs(d) < .01) k.look[a] = v; else { k.look[a] += d * .16; live = true; } });
+      }
+      drawKeeper(k, hop);
+    }
+    kRun = live; if (live) requestAnimationFrame(keeperTick);
+  }
+  const kWake = () => { if (!kRun) { kRun = true; requestAnimationFrame(keeperTick); } };
+  const kHop = card => { const k = keepers.find(k => card.contains(k.el)); if (k && !still.matches && k.t0 < 0) { k.t0 = performance.now(); kWake(); } };
+  const kSeen = new IntersectionObserver(es => es.forEach(e => { keepers.find(k => k.el === e.target).on = e.isIntersecting; }));
+  keepers.forEach(k => kSeen.observe(k.el));
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && keepers.some(k => k.on)) { kMouse = [e.clientX, e.clientY]; kWake(); } }, { passive: true });
+  const replay = (el, c) => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
+
+  { // Cadence: ignore the alert and it gets upset
+    const a = $('alert'), msg = a.querySelector('p'), [join, ignore] = a.querySelectorAll('button');
+    const stages = [['Starts in 0:30', 'Sock inspection'], ['Started', 'Sock inspection'], ['You’re late', 'Sock inspection'], ['They’re waiting for you', 'All fifty of them']];
+    let n = 0;
+    const show = (t, sub) => { msg.firstElementChild.textContent = t; msg.lastChild.textContent = sub; a.dataset.late = n; ignore.hidden = n === 3; };
+    ignore.onclick = () => { n++; show(...stages[n]); replay(a, 'shake'); if (n === 3) join.focus(); kHop(a.parentNode); };
+    join.onclick = () => { if (join.textContent === 'Again') { n = 0; join.textContent = 'Join'; return show(...stages[0]); } const late = n; n = 0; show(late > 1 ? 'You made it. Just.' : 'You’re on time', 'Cadence can breathe again'); ignore.hidden = true; join.textContent = 'Again'; kHop(a.parentNode); };
+  }
+  { // Reprise: play the tape
+    const c = $('reprise'), b = c.querySelector('.reels button'), out = c.querySelector('.tape p');
+    const lines = ['Pip: Has anyone seen my left sock?', 'Waddles: Define “seen”.', 'Pip: You’re wearing it.', 'Action: Waddles to return one sock by Friday'];
+    let t;
+    const stop = last => { clearInterval(t); c.classList.remove('playing'); b.textContent = 'Play'; if (last) out.textContent = last; };
+    b.onclick = () => {
+      if (c.classList.contains('playing')) return stop('Side A: the Monday waddle');
+      let i = 0; c.classList.add('playing'); b.textContent = 'Stop'; out.textContent = lines[0]; kHop(c);
+      t = setInterval(() => { if (++i < lines.length - 1) out.textContent = lines[i]; else stop(lines[i]); }, 2200);
+    };
+  }
+  { // Tempo: every tick is a drum hit
+    const c = $('tempo'), all = [...c.querySelectorAll('.todo button')], icon = c.querySelector('h3 img'), note = c.querySelector('.note');
+    all.forEach(b => b.onclick = () => {
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); replay(icon, 'drum');
+      const done = all.every(x => x.getAttribute('aria-pressed') === 'true'); note.textContent = done ? 'Ba-dum tss' : 'Being built now'; if (done) kHop(c);
+    });
+  }
+  { // Quest Log: hit the blocks
+    const c = $('quest'), all = [...c.querySelectorAll('.world button')], hero = c.querySelector('.keeper'), note = c.querySelector('.note');
+    all.forEach(b => b.onclick = () => {
+      b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); replay(hero, 'up');
+      note.textContent = all.every(x => x.getAttribute('aria-pressed') === 'true') ? 'Good enough. Level clear' : 'Free, in your browser';
+    });
+  }
+  { // Rogue Trader: 55 levels of it
+    const d = $('dial'), [down, up] = d.querySelectorAll('button'), out = d.querySelector('output'), line = d.querySelector('p'); let n = 1;
+    const step = by => {
+      n = Math.max(1, Math.min(55, n + by)); out.textContent = n; down.disabled = n === 1; up.disabled = n === 55;
+      line.textContent = n === 55 ? 'Nothing left to learn' : n > 35 ? 'The void knows your name' : n > 15 ? 'Profit, and some peril' : 'A humble beginning';
+      if (n === 55) kHop(d.parentNode);
+    };
+    let hold; const halt = () => clearInterval(hold);
+    [[down, -1], [up, 1]].forEach(([b, by]) => { b.onclick = () => step(by); b.onpointerdown = () => { halt(); const at = Date.now(); hold = setInterval(() => { if (Date.now() - at > 400) step(by); }, 70); }; });
+    ['pointerup', 'pointercancel', 'blur'].forEach(e => addEventListener(e, halt));
+    down.disabled = true;
+  }
+
   /* The washing line: grab a sock and it swings. */
   const rope = $('rope'); let line, hung = [], ropeRun = false, grab = null;
   function hang() {
@@ -510,8 +753,8 @@ footer :focus-visible { outline-color: var(--color-snow); }
     }
   }
 
-  function all() { layout(); if (missing >= 0 && birds[missing].bare) showStray(true); hang(); preview(); feet(); }
-  pickYarn(0); refill(); layout(); lose(); hang(); preview(); feet();
+  function all() { layout(); if (missing >= 0 && birds[missing].bare) showStray(true); knitKeepers(); hang(); preview(); feet(); }
+  pickYarn(0); refill(); layout(); lose(); knitKeepers(); hang(); preview(); feet();
   let W = innerWidth, rt;
   addEventListener('resize', () => { if (innerWidth === W) return; W = innerWidth; clearTimeout(rt); rt = setTimeout(all, 120); });
 })();

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22D3C5"/>
+      <stop offset="0.55" stop-color="#4F7BFF"/>
+      <stop offset="1" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.48" r="0.55">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="squircle"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+    <filter id="tile" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.28"/>
+    </filter>
+    <!-- in the face's 64-point units: about 17 px down and 20 px soft at icon size -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="1.4" stdDeviation="1.6" flood-color="#1B1340" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- background -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="#4F7BFF" filter="url(#tile)"/>
+  <g clip-path="url(#squircle)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#bg)"/>
+    <!-- sunburst, the same as behind the About window's face, kept faint -->
+    <g fill="#fff" opacity="0.06" transform="translate(512 500)">
+      <path id="ray" d="M0 0 L-60 -700 L60 -700 Z"/>
+      <use href="#ray" transform="rotate(30)"/><use href="#ray" transform="rotate(60)"/>
+      <use href="#ray" transform="rotate(90)"/><use href="#ray" transform="rotate(120)"/>
+      <use href="#ray" transform="rotate(150)"/><use href="#ray" transform="rotate(180)"/>
+      <use href="#ray" transform="rotate(210)"/><use href="#ray" transform="rotate(240)"/>
+      <use href="#ray" transform="rotate(270)"/><use href="#ray" transform="rotate(300)"/>
+      <use href="#ray" transform="rotate(330)"/>
+    </g>
+    <rect x="100" y="100" width="824" height="824" fill="url(#glow)"/>
+  </g>
+
+  <!-- Reprise as the app draws it at rest (RepriseFace, .idle), on its 64-point grid:
+       keep the two in step if either changes. -->
+  <g transform="translate(512 512) rotate(-3) scale(12.4) translate(-32 -32)" filter="url(#shadow)">
+    <!-- shell, label, band and tape window -->
+    <rect x="4" y="10" width="56" height="44" rx="10" fill="#2B2747"/>
+    <rect x="9" y="14" width="46" height="32" rx="6" fill="#FFFDF8"/>
+    <path d="M9 22 V20 a6 6 0 0 1 6 -6 H49 a6 6 0 0 1 6 6 V22 Z" fill="#FF6F61"/>
+    <rect x="12" y="24.5" width="40" height="15" rx="7.5" fill="#1A1630"/>
+    <!-- head -->
+    <path d="M18 54 L21 48.5 L43 48.5 L46 54 Z" fill="#3A3560"/>
+    <!-- blush -->
+    <ellipse cx="14.5" cy="43" rx="3" ry="1.6" fill="#FF7A9A" opacity="0.6"/>
+    <ellipse cx="49.5" cy="43" rx="3" ry="1.6" fill="#FF7A9A" opacity="0.6"/>
+    <!-- googly eyes: the left bigger, the two looking different ways -->
+    <circle cx="22" cy="32" r="6.5" fill="#fff"/>
+    <circle cx="23.6" cy="30.8" r="3.2" fill="#1E1B2E"/>
+    <circle cx="24.59" cy="29.81" r="0.99" fill="#fff"/>
+    <circle cx="42" cy="32" r="5.5" fill="#fff"/>
+    <circle cx="41" cy="33.2" r="2.7" fill="#1E1B2E"/>
+    <circle cx="41.84" cy="32.36" r="0.84" fill="#fff"/>
+    <!-- brows on the band, and the smile -->
+    <path d="M16.5 19.2 Q21 17.6 25.5 18.6 M38.5 18.6 Q43 17.6 47.5 19.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M28.5 42.6 Q32 45.6 35.5 42.6" fill="none" stroke="#3A1F2B" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+</svg>
